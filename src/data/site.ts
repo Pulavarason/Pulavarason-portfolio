@@ -31,7 +31,7 @@ export const experience = [
     status: "Current role",
   },
   {
-    company: "PRICE CAPITAL",
+    company: "PRINCE CAPITAL",
     role: "Frontend Developer",
     duration: "May 2025 – June 2026 · 1 year and 1 month",
     image: "/images/prince-capital.png",
