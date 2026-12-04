@@ -24,9 +24,16 @@ export default function Contact() {
     if (first) { (form.elements.namedItem(first) as HTMLElement).focus(); return; }
     setStatus({ type: "sending" });
     try {
-      const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(raw) });
+      const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+      if (!accessKey) throw new Error("Contact form is not configured. Please email me directly.");
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ ...raw, access_key: accessKey, subject: `Portfolio: ${raw.subject}`, replyto: raw.email, botcheck: false }),
+      });
       const json = await res.json();
-      if (!res.ok) throw new Error(json.error);
+      const providerMessage = json.message || json.body?.message;
+      if (!res.ok || json.success !== true) throw new Error(providerMessage || "Message could not be sent. Please email me directly.");
       form.reset();
       setStatus({ type: "ok", text: "Message sent. I'll reply by email." });
     } catch (err) {

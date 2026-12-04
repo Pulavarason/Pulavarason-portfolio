@@ -9,14 +9,13 @@ npm run dev                 # http://localhost:3000
 npm run build && npm start
 ```
 
-## Contact form (required before it can send)
-1. Create a free account at https://resend.com and copy an API key.
-2. `cp .env.example .env.local` and fill in `RESEND_API_KEY` and `CONTACT_TO_EMAIL`.
-3. With the default `onboarding@resend.dev` sender, `CONTACT_TO_EMAIL` must be your Resend account email.
-   Verify a domain in Resend to send to other addresses.
-4. On Vercel, add the same variables under Settings → Environment Variables, then redeploy.
+## Contact form
+The contact form submits directly to Web3Forms using `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY`.
+Set this variable in `.env.local` for local development and in your hosting provider's
+environment settings (for example, Vercel) before deploying. Web3Forms access keys are
+designed for use in browser forms and can be visible in the built page.
 
-Until then the form shows an error that asks visitors to email you. It never fakes success.
+If the key is missing or Web3Forms rejects a submission, the form shows an error and does not claim the message was sent.
 
 ## Check before publishing
 - [ ] `src/data/site.ts`: email (from your old resume) and LinkedIn URL (from your old portfolio)
